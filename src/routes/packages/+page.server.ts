@@ -7,6 +7,9 @@ import { privateDevKeys as tsKeys } from '$lib/turnstile';
 const turnstileSecret = dev ? tsKeys.pass : env.PRIVATE_TURNSTILE_SITEKEY;
 
 async function verifyTurnstile(token: string, remoteip?: string) {
+	if (!turnstileSecret) {
+		throw new Error('Turnstile secret is not configured');
+	}
 	const verification = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
@@ -27,6 +30,10 @@ export const actions = {
 
 		if (!token) {
 			return fail(400, { error: 'Missing verification token' });
+		}
+
+		if (!turnstileSecret) {
+			return fail(503, { error: 'Human verification unavailable' });
 		}
 
 		const ip = getClientAddress?.();

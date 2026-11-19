@@ -1,8 +1,7 @@
-import { googlePlaceID } from '$lib';
-
-export const getGoogleRating = async (googleApiKey: string) => {
+export const getGoogleRating = async (googleApiKey: string, googlePlaceID: string) => {
 	const empty = { rating: null, ratingCount: null, status: null as number | null };
 	if (!googleApiKey) return empty;
+	if (!googlePlaceID) return empty;
 
 	const response = await fetch(`https://places.googleapis.com/v1/places/${googlePlaceID}`, {
 		headers: {

@@ -1,4 +1,5 @@
 import { env } from '$env/dynamic/private';
+import { googlePlaceID } from '$lib';
 import { getGoogleRating } from '$lib/server';
 import type { LayoutServerLoad } from './$types';
 
@@ -61,13 +62,18 @@ export const load: LayoutServerLoad = ({ platform }) => {
 			}
 
 			const ageMs = Date.now() - cached.fetchedAt;
-			if (ageMs < FRESH_MS) {
-				logRating({ source: 'cache', kv: true, ageMs });
+			if (ageMs < FRESH_MS || !googlePlaceID) {
+				logRating({
+					source: googlePlaceID ? 'cache' : 'stale',
+					kv: true,
+					ageMs,
+					error: googlePlaceID ? undefined : 'place id blank'
+				});
 				return { rating: cached.rating, ratingCount: cached.ratingCount };
 			}
 
 			try {
-				const fresh = await getGoogleRating(apiKey);
+				const fresh = await getGoogleRating(apiKey, googlePlaceID);
 				if (fresh.rating == null) {
 					logRating({ source: 'stale', kv: true, ageMs, status: fresh.status });
 					return { rating: cached.rating, ratingCount: cached.ratingCount };
