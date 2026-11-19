@@ -217,7 +217,7 @@ export const faqs = [
 	{
 		question: 'How is pricing calculated?',
 		answer:
-			'Square footage times the package rate. A 2,000 square foot home is about $16,000 on Option 1, $24,000 on Option 2, and $40,000 on Option 3. The calculator on this page is an estimate, not a bid.'
+			'Square footage times the package rate. The calculator on this page is an estimate, not a bid.'
 	},
 	{
 		question: 'Can I customize a package?',

@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "skills": {
+    "svelte-components": {
+      "source": "spences10/svelte-skills-kit",
+      "commit": "5fe49891cf19b451c846ed613712c4d9545dd24f",
+      "sourceType": "github",
+      "skillPath": "plugins/svelte-skills/skills/svelte-components/SKILL.md",
+      "computedHash": "6823d427a52d2ff49c3c7ea91d24590bdac1d9518d5ed8f363394e288d011a20"
+    },
+    "svelte-runes": {
+      "source": "spences10/svelte-skills-kit",
+      "commit": "5fe49891cf19b451c846ed613712c4d9545dd24f",
+      "sourceType": "github",
+      "skillPath": "plugins/svelte-skills/skills/svelte-runes/SKILL.md",
+      "computedHash": "087cfe1ce958d153d6ea6b57805f538176a3b741a860058fa48d0b602106dd1f"
+    },
+    "svelte-styling": {
+      "source": "spences10/svelte-skills-kit",
+      "commit": "5fe49891cf19b451c846ed613712c4d9545dd24f",
+      "sourceType": "github",
+      "skillPath": "plugins/svelte-skills/skills/svelte-styling/SKILL.md",
+      "computedHash": "7aa130c64f454b33d7879523986049a51056df29a210e2480483bb9458c51dd4"
+    },
+    "svelte-template-directives": {
+      "source": "spences10/svelte-skills-kit",
+      "commit": "5fe49891cf19b451c846ed613712c4d9545dd24f",
+      "sourceType": "github",
+      "skillPath": "plugins/svelte-skills/skills/svelte-template-directives/SKILL.md",
+      "computedHash": "baab9bb395b702d7da1cea6edd460db4ade79a85b6b11ffb9c8274458845e344"
+    },
+    "sveltekit-data-flow": {
+      "source": "spences10/svelte-skills-kit",
+      "commit": "5fe49891cf19b451c846ed613712c4d9545dd24f",
+      "sourceType": "github",
+      "skillPath": "plugins/svelte-skills/skills/sveltekit-data-flow/SKILL.md",
+      "computedHash": "83560ccf4973bf7118061b59888cca4cd84a0a707b319ceda70b719f6a587505"
+    },
+    "sveltekit-structure": {
+      "source": "spences10/svelte-skills-kit",
+      "commit": "5fe49891cf19b451c846ed613712c4d9545dd24f",
+      "sourceType": "github",
+      "skillPath": "plugins/svelte-skills/skills/sveltekit-structure/SKILL.md",
+      "computedHash": "7d82bc73da1f75949e6ff18519bc9a00457dffbbbc79ad859ed23960423c84dd"
+    }
+  }
+}

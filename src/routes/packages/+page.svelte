@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { dev } from '$app/environment';
+	import { afterNavigate, replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import StarRating from '$lib/StarRating.svelte';
 	import {
 		areas,
@@ -78,7 +80,12 @@
 		};
 	}
 
-	let sqftInput = $state('');
+	function numericSqft(value: string) {
+		const trimmed = value.trim();
+		return /^\d*\.?\d*$/.test(trimmed) ? trimmed : '';
+	}
+
+	let sqftInput = $state(numericSqft(page.url.searchParams.get('a') ?? ''));
 	let openSection = $state(sections[0]?.name ?? '');
 	const desktop = new MediaQuery('(min-width: 768px)');
 
@@ -88,7 +95,28 @@
 		if (!contact && remembered) contact = remembered;
 	});
 
-	const sqft = $derived(Number(sqftInput.replace(/[^\d.]/g, '')));
+	function readSqftParam() {
+		return numericSqft(page.url.searchParams.get('a') ?? '');
+	}
+
+	function syncSqftParam(value: string) {
+		const current = readSqftParam();
+		if (value === current) return;
+
+		const url = new URL(page.url);
+		if (value) url.searchParams.set('a', value);
+		else url.searchParams.delete('a');
+
+		// Update the address bar without a navigation, so estimates stay client-side
+		replaceState(url, page.state);
+	}
+
+	// Back/forward changes the URL without an input event
+	afterNavigate((navigation) => {
+		if (navigation.type === 'popstate') sqftInput = readSqftParam();
+	});
+
+	const sqft = $derived(Number(sqftInput));
 	const estimates = $derived(packages.map((pkg) => estimate(sqft, pkg.rate)));
 </script>
 
@@ -175,12 +203,21 @@
 					<input
 						id="sqft"
 						name="sqft"
+						type="text"
 						inputmode="decimal"
+						pattern="[0-9]*\.?[0-9]*"
 						placeholder="2000"
-						bind:value={sqftInput}
+						bind:value={
+							() => sqftInput,
+							(value) => {
+								if (!/^\d*\.?\d*$/.test(value)) return;
+								sqftInput = value;
+								syncSqftParam(value);
+							}
+						}
 						class="w-full rounded-lg border border-zinc-300 bg-zinc-50 px-4 py-3 text-lg sm:max-w-xs"
 					/>
-					<p class="text-sm text-zinc-500">Estimate only. Final price comes from a walkthrough.</p>
+					<p class="text-sm text-zinc-500">Estimate only. Final price requires a walkthrough.</p>
 				</div>
 			</div>
 
