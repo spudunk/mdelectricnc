@@ -19,6 +19,14 @@
 			"id": "d1db43575c5f4fbfb890771c999d5ffe"
 		}
 	],
+	"previews": {
+		"kv_namespaces": [
+			{
+				"binding": "KV",
+				"id": "d1db43575c5f4fbfb890771c999d5ffe"
+			}
+		]
+	},
 	"observability": {
 		"enabled": true,
 		"logs": {
